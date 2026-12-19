@@ -13,15 +13,15 @@ export default async function handler(req, res) {
     });
   }
 
-  const {
-    nickname,
-    age,
-    experience,
-    ready,
-    discord
-  } = req.body || {};
+const {
+  nickname,
+  age,
+  experience,
+  tasks,
+  discord
+} = req.body || {};
 
-  const fields = [nickname, age, experience, ready, discord];
+const fields = [nickname, age, experience, tasks, discord];
 
   if (
     fields.some(v => typeof v !== "string" || !v.trim()) ||
@@ -45,7 +45,7 @@ export default async function handler(req, res) {
     `🎮 <b>Никнейм:</b> ${esc(nickname)}`,
     `🎂 <b>Возраст:</b> ${esc(age)}`,
     `🏰 <b>Опыт строителя:</b>\n${esc(experience)}`,
-    `⚒️ <b>Готов выполнять поручения:</b> ${esc(ready)}`,
+`⚒️ <b>Готов выполнять поручения:</b> ${esc(tasks)}`,
     `💬 <b>Discord:</b> ${esc(discord)}`
   ].join("\n");
 
